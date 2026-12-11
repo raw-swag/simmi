@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Official Simmi Appreciation Department</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#ffd3e6;--hot:#ff7eb6;--lav:#e3d8ff;--deep:#8c6cd9;--sky:#d2ecff;--cream:#fff8f1;--sun:#ffe28a;--ink:#4b3a63;--soft:#7d6b95;
+--r:28px;--sh:0 10px 30px -12px rgba(140,108,217,.45),0 2px 6px rgba(140,108,217,.12)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font:400 17px/1.55 'Fredoka',system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--cream),#ffeef6 40%,#efe8ff 75%,var(--cream));overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;min-height:48px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--deep);outline-offset:3px}
+h1,h2{line-height:1.1;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,6vw,2.3rem);text-align:center;margin-bottom:.5rem}
+section{position:relative;padding:3.5rem 1.1rem;max-width:960px;margin:auto}
+.sub{text-align:center;color:var(--soft);max-width:34ch;margin:0 auto 1.6rem}
+.card{background:rgba(255,255,255,.78);backdrop-filter:blur(8px);border-radius:var(--r);box-shadow:var(--sh);padding:1.4rem;border:2px solid #fff}
+.btn{background:linear-gradient(135deg,var(--hot),#b48cff);color:#fff;font-weight:600;border-radius:999px;padding:.8rem 1.7rem;box-shadow:0 8px 0 -2px #c25a93,0 14px 24px -8px rgba(255,126,182,.7);transition:transform .15s}
+.btn:active{transform:translateY(4px) scale(.97);box-shadow:0 3px 0 -2px #c25a93}
+.btn.alt{background:#fff;color:var(--deep);box-shadow:0 5px 0 -1px var(--lav),var(--sh)}
+.ghost{background:transparent;color:var(--soft);text-decoration:underline;padding:.3rem 1rem}
+.shake{animation:shake .5s}
+@keyframes shake{20%{transform:rotate(-6deg)}40%{transform:rotate(6deg)}60%{transform:rotate(-4deg)}80%{transform:rotate(3deg)}}
+/* floating bg */
+#float{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#float span{position:absolute;bottom:-60px;opacity:.5;animation:rise linear infinite;will-change:transform}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg)}}
+main,nav,footer{position:relative;z-index:1}
+/* nav */
+nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:.6rem;padding:.55rem 1rem;padding-top:calc(.55rem + env(safe-area-inset-top));background:rgba(255,248,241,.78);backdrop-filter:blur(12px);border-bottom:2px solid #fff}
+.logo{font-weight:700;margin-right:auto;font-size:1.05rem}
+nav a{color:var(--soft);text-decoration:none;padding:.5rem .7rem;border-radius:99px;display:none}
+nav a:hover{background:var(--lav)}
+@media(min-width:720px){nav a{display:inline-block}}
+.pill{background:var(--sun);border-radius:99px;padding:.35rem .9rem;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+.pill.pop{animation:pop .35s}
+@keyframes pop{50%{transform:scale(1.25)}}
+.icon{width:48px;background:#fff;border-radius:50%;box-shadow:var(--sh)}
+/* hero */
+.hero{text-align:center;min-height:calc(100svh - 70px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding-top:1.5rem}
+.stamp{position:absolute;top:1rem;right:.8rem;width:84px;height:84px;border-radius:50%;border:3px dashed var(--hot);color:var(--hot);display:grid;place-items:center;font-size:.62rem;font-weight:700;text-align:center;line-height:1.2;transform:rotate(14deg);animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(374deg)}}
+.mascot{font-size:clamp(7rem,32vw,11rem);line-height:1;background:none;min-height:0;animation:bob 3s ease-in-out infinite;filter:drop-shadow(0 14px 14px rgba(140,108,217,.3));position:relative}
+@keyframes bob{50%{transform:translateY(-14px) rotate(5deg)}}
+.bubble{background:#fff;border-radius:20px;padding:.5rem 1rem;box-shadow:var(--sh);font-size:.95rem;min-height:2.6rem;max-width:28ch}
+h1{font-size:clamp(2rem,9.5vw,3.8rem)}
+.tag{background:linear-gradient(transparent 55%,var(--sun) 55%);padding:0 .2em}
+.hero p{max-width:36ch;color:var(--soft)}
+#heroMsg{min-height:3.2em;font-weight:500;color:var(--ink)}
+.count{font-size:.9rem;color:var(--soft)}
+/* meter */
+.track{height:34px;background:var(--lav);border-radius:99px;overflow:hidden;margin:1rem 0;position:relative;box-shadow:inset 0 3px 6px rgba(140,108,217,.25)}
+#fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--sky),var(--hot));transition:width .5s cubic-bezier(.3,1.4,.5,1);display:flex;justify-content:flex-end;align-items:center;padding-right:6px;min-width:34px}
+.big{font-size:2.6rem;font-weight:700;display:flex;align-items:center;gap:.6rem;justify-content:center}
+#mmsg{text-align:center;min-height:3em;font-weight:500}
+.crit #fill{animation:crit 1s infinite}
+@keyframes crit{50%{filter:brightness(1.12) saturate(1.4)}}
+.row{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:.8rem}
+#cert{display:none;margin-top:1.2rem;text-align:center;border:3px double #d9a93a;background:linear-gradient(135deg,#fffbe9,#fff1c9);border-radius:18px;padding:1.2rem}
+#cert.on{display:block;animation:pop .5s}
+#cert h3{font-size:1.1rem;letter-spacing:.04em}
+.seal{font-size:2.4rem}
+/* forbidden */
+.danger{text-align:center}
+#forb{font-size:1.15rem;padding:1.1rem 1.4rem;background:linear-gradient(135deg,#ff6b8b,#ff9a62);box-shadow:0 8px 0 -2px #b8414f,0 16px 26px -8px rgba(255,107,139,.7);animation:wob 2.4s infinite;max-width:100%}
+@keyframes wob{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-3deg)}94%{transform:rotate(3deg)}}
+#cap{margin-top:.9rem;color:var(--soft);min-height:1.6em}
+#ov{position:fixed;inset:0;z-index:50;background:rgba(75,58,99,.82);display:none;align-items:center;justify-content:center;padding:1rem;text-align:center;color:#fff}
+#ov.on{display:flex}
+#ov .in{max-width:420px;animation:zoom .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes zoom{from{transform:scale(.2);opacity:0}}
+.crown{font-size:4rem;display:block;margin-bottom:-1.6rem;animation:bob 2s infinite}
+.giant{font-size:min(60vw,15rem);line-height:1;animation:pulse 2s infinite;position:relative;display:inline-block}
+.giant i{position:absolute;font-style:normal;font-size:.28em;left:50%;top:44%;transform:translateX(-50%)}
+@keyframes pulse{50%{transform:scale(1.08)}}
+#ov h2{color:#fff;margin:.4rem 0 1rem}
+/* stats */
+.grid{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:560px){.grid{grid-template-columns:repeat(2,1fr)}}
+.stat{text-align:center}
+.stat b{display:block;font-size:2.6rem;color:var(--deep);line-height:1.1}
+.stat span{color:var(--soft);font-size:.95rem}
+/* form */
+textarea{width:100%;min-height:120px;border-radius:20px;border:3px solid var(--lav);padding:.9rem 1rem;font:inherit;color:var(--ink);resize:vertical;background:#fff}
+textarea:focus{border-color:var(--hot);outline:0}
+.meta{display:flex;justify-content:space-between;font-size:.85rem;color:var(--soft);margin:.4rem .3rem 0}
+#ticket{display:none;margin-top:1rem;background:#fff;border-radius:18px;padding:1rem;border:2px dashed var(--hot);text-align:center;position:relative}
+#ticket.on{display:block;animation:pop .5s}
+.red{display:inline-block;margin-top:.4rem;border:3px solid var(--hot);color:var(--hot);font-weight:700;padding:.1rem .7rem;border-radius:8px;transform:rotate(-6deg)}
+/* fortune */
+.fortune{text-align:center}
+#cookie{font-size:4.5rem;background:none;min-height:0;line-height:1}
+#fort{min-height:3.2em;margin-top:.6rem;font-weight:500}
+/* final */
+.final{max-width:none;padding:5rem 1.1rem 4rem;text-align:center;color:#fff;font-family:'Caveat',cursive;background:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(2px 2px at 70% 20%,#fff,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff,transparent),radial-gradient(2px 2px at 85% 60%,#fff,transparent),radial-gradient(1.5px 1.5px at 10% 85%,#fff,transparent),linear-gradient(180deg,#8c6cd9,#c06ab5 55%,#ff8fb0);border-radius:48px 48px 0 0;margin-top:1rem}
+.final h2{font-family:'Caveat',cursive;font-size:clamp(2.2rem,10vw,3.6rem);color:#fff}
+.final p{font-size:clamp(1.4rem,5vw,1.8rem);max-width:28ch;margin:.6rem auto}
+.heart{font-size:5rem;display:inline-block;animation:beat 1.6s infinite;filter:drop-shadow(0 0 18px rgba(255,255,255,.6))}
+@keyframes beat{15%{transform:scale(1.2)}30%{transform:scale(1)}45%{transform:scale(1.15)}}
+.note{background:rgba(255,255,255,.18);border-radius:22px;padding:1rem 1.2rem;max-width:30ch;margin:1rem auto;font-size:1.5rem;line-height:1.3}
+.final .btn{font-family:'Fredoka',sans-serif;background:#fff;color:var(--deep);box-shadow:0 6px 0 -1px #e3d8ff}
+#last{margin-top:1.2rem;min-height:5rem;opacity:0;transition:opacity .8s}
+#last.on{opacity:1}
+#tiny{font-size:1.2rem;display:inline-block;animation:wig 1s infinite}
+@keyframes wig{50%{transform:rotate(18deg)}}
+footer{background:#ff8fb0;color:#fff;text-align:center;padding:1rem 1rem calc(1rem + env(safe-area-inset-bottom));font-size:.9rem;font-family:'Fredoka',sans-serif}
+/* particles + toast */
+.p{position:fixed;z-index:60;pointer-events:none;will-change:transform}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,120px);background:var(--ink);color:#fff;padding:.7rem 1.2rem;border-radius:99px;z-index:70;transition:transform .35s cubic-bezier(.3,1.4,.5,1);max-width:90vw;text-align:center;font-size:.95rem}
+#toast.on{transform:translate(-50%,0)}
+#top{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom));width:48px;border-radius:50%;background:#fff;box-shadow:var(--sh);z-index:30;opacity:0;pointer-events:none;transition:opacity .3s}
+#top.on{opacity:1;pointer-events:auto}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}#float{display:none}}
+</style>
+</head>
+<body>
+<div id="float" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <span class="logo">🧸 S.A.D.</span>
+  <a href="#meter">Meter</a><a href="#forbidden">Danger</a><a href="#stats">Stats</a><a href="#complaints">Complaints</a><a href="#final">Finale</a>
+  <span class="pill" id="cnt" aria-live="polite">💗 × 0</span>
+  <button class="icon" id="reset" aria-label="Reset everything" title="Reset everything">🔄</button>
+</nav>
+
+<main>
+<section class="hero" id="top-hero">
+  <div class="stamp" aria-hidden="true">OFFICIAL<br>NOTICE<br>★ ★ ★</div>
+  <div class="bubble" id="bubble" aria-live="polite">Psst. Tap me.</div>
+  <button class="mascot" id="mascot" aria-label="Tap the teddy">🧸</button>
+  <h1>HELLO, <span class="tag"><span class="nick">Simmi</span></span>! 👋</h1>
+  <p>We heard you can't stand one particular emoji. So we built a whole department to apologise. It will not use that emoji. Not once. Suspiciously, not even by accident.</p>
+  <p>Instead, we have increased the global supply of hugs, stars and teddy bears by 1000%.</p>
+  <button class="btn" id="annoy">I AM ANNOYED 😤</button>
+  <div id="heroMsg" aria-live="polite">Press the button. File your complaint.</div>
+  <div class="count">Complaints converted: <b id="conv">0</b></div>
+</section>
+
+<section id="meter">
+  <h2>YOUR CURRENT CUTENESS EXPOSURE</h2>
+  <p class="sub">Please remain calm while we measure how much you are smiling.</p>
+  <div class="card" id="mcard">
+    <div class="big"><span id="mood">😌</span><span id="pct">0%</span></div>
+    <div class="track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="bar"><div id="fill"><span>🧸</span></div></div>
+    <div id="mmsg" aria-live="polite">You're doing great. Stay strong.</div>
+    <div class="row"><button class="btn" id="addM">Add exposure 💖</button><button class="btn alt" id="resM">Reset meter</button></div>
+    <div id="cert" aria-live="polite">
+      <div class="seal">🏅</div>
+      <h3>CERTIFICATE OF MAXIMUM CUTENESS EXPOSURE</h3>
+      <p>Proudly awarded to <b>Simran “<span class="nick">Simmi</span>”</b><br>for heroic bravery in the face of an unreasonable amount of affection.</p>
+      <p style="font-family:Caveat,cursive;font-size:1.5rem">Signed: The Supreme Teddy &amp; <span class="sender">Saugat</span></p>
+    </div>
+  </div>
+</section>
+
+<section id="forbidden" class="danger">
+  <h2>RESTRICTED AREA 🚧</h2>
+  <p class="sub">The Department strongly advises against pressing the following button.</p>
+  <button class="btn" id="forb">DO NOT PRESS THIS BUTTON</button>
+  <div id="cap">💀 no seriously</div>
+</section>
+
+<section id="stats">
+  <h2>THE FAKE STATISTICS DEPARTMENT 📊</h2>
+  <p class="sub">All numbers are 100% made up and 100% sincere.</p>
+  <div class="grid">
+    <div class="card stat"><b data-to="9999" data-suf="+">0</b><span>Hugs sent to absolutely nobody</span></div>
+    <div class="card stat"><b data-to="100" data-suf="%">0</b><span>Unnecessary enthusiasm</span></div>
+    <div class="card stat"><b data-to="0">0</b><span>Chances of this department stopping</span></div>
+    <div class="card stat"><b>∞</b><span>Eye-rolls received by this department</span></div>
+    <div class="card stat" style="grid-column:1/-1"><b data-to="1">0</b><span>Person who will screenshot this and send it to <span class="sender">Saugat</span></span></div>
+  </div>
+</section>
+
+<section id="complaints">
+  <h2>WE VALUE YOUR COMPLAINTS 💌</h2>
+  <p class="sub">Tell us what's bothering you, <span class="nick">Simmi</span>. We will read it very carefully and do nothing.</p>
+  <div class="card">
+    <label for="tx" class="sr" style="position:absolute;left:-9999px">Your complaint</label>
+    <textarea id="tx" maxlength="280" placeholder="Dear Department, I would like to complain about…"></textarea>
+    <div class="meta"><span>Stays on this page. Goes nowhere.</span><span id="len">0/280</span></div>
+    <div class="row"><button class="btn" id="send">Submit my complaint</button></div>
+    <div id="ticket" aria-live="polite">
+      <div>🎫 Complaint #<b id="tno"></b></div>
+      <p>Thank you for your feedback. Unfortunately, the department has decided to ignore it. Here's something nicer instead: 🌸</p>
+      <span class="red">IGNORED WITH ENTHUSIASM</span>
+    </div>
+    <div id="err" aria-live="polite" style="text-align:center;margin-top:.6rem;color:#c2406f;min-height:1.4em"></div>
+  </div>
+</section>
+
+<section class="fortune">
+  <h2>FORTUNE COOKIE 🥠</h2>
+  <p class="sub">Crack it. Accept your fate.</p>
+  <button id="cookie" aria-label="Crack the fortune cookie">🥠</button>
+  <div id="fort" aria-live="polite">Tap the cookie.</div>
+</section>
+
+<section class="final" id="final">
+  <h2>OKAY, OKAY… ONE LAST THING.</h2>
+  <p>Despite all the nonsense, you're still pretty awesome, <span class="nick">Simmi</span>. Here's a little smile instead. ❤️</p>
+  <div class="heart" aria-hidden="true">💖</div>
+  <p>Mission completed. Annoyance delivered with love.</p>
+  <div class="note"><span id="fnote"></span><br>— <span class="sender">Saugat</span></div>
+  <button class="btn" id="lastBtn">One last surprise</button>
+  <div id="last" aria-live="polite"><p>WAIT… DID YOU REALLY THINK WE WOULD LEAVE WITHOUT ONE MORE?</p><span id="tiny">🍓</span></div>
+</section>
+</main>
+
+<footer>Made with 💖 and an unreasonable amount of care by <span class="sender">Saugat</span> for <span class="nick">Simmi</span>.</footer>
+
+<button id="top" aria-label="Back to top">⬆️</button>
+<div id="toast" role="status"></div>
+
+<div id="ov" role="dialog" aria-modal="true" aria-labelledby="ovt">
+  <div class="in">
+    <span class="crown" aria-hidden="true">👑</span>
+    <div class="giant" aria-hidden="true">🧸<i>😎</i></div>
+    <h2 id="ovt">OH NO. YOU HAVE SUMMONED THE SUPREME TEDDY 🧸</h2>
+    <button class="btn alt" id="close">Close (it will be back)</button>
+  </div>
+</div>
+
+<script>
+const CONFIG={nickname:"Simmi",sender:"Saugat",
+ finalNote:"Thanks for being the kind of person who is fun to tease. Never change. (Please never change.)"};
+document.querySelectorAll('.nick').forEach(e=>e.textContent=CONFIG.nickname);
+document.querySelectorAll('.sender').forEach(e=>e.textContent=CONFIG.sender);
+document.getElementById('fnote').textContent=CONFIG.finalNote;
+
+const $=id=>document.getElementById(id);
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const small=innerWidth<640;
+let total=0,pct=0,conv=0,clicks=0;
+
+/* floating background */
+(()=>{const f=$('float'),set=['🧸','💖','⭐','🌸','✨','🍓','☁️'],n=small?12:22;
+ for(let i=0;i<n;i++){const s=document.createElement('span');s.textContent=pick(set);
+  s.style.cssText=`left:${rnd(0,96)}%;font-size:${rnd(18,40)}px;animation-duration:${rnd(14,30)}s;animation-delay:-${rnd(0,30)}s`;f.appendChild(s)}})();
+
+/* helpers */
+function bump(n=1){total+=n;const c=$('cnt');c.textContent='💗 × '+total;c.classList.remove('pop');void c.offsetWidth;c.classList.add('pop')}
+let tt;function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(tt);tt=setTimeout(()=>e.classList.remove('on'),2200)}
+function buzz(){try{navigator.vibrate&&navigator.vibrate(20)}catch(e){}}
+const SET=['💖','⭐','🌸','🧸','✨','🍓','💗','🎀'];
+function burst(x,y,n=18){n=Math.min(n,reduce?5:40);
+ for(let i=0;i<n;i++){const e=document.createElement('span');e.className='p';e.textContent=pick(SET);
+  e.style.cssText=`left:${x}px;top:${y}px;font-size:${rnd(18,38)}px`;document.body.appendChild(e);
+  const a=rnd(0,Math.PI*2),d=rnd(60,200);
+  e.animate([{transform:'translate(-50%,-50%) scale(.3)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+60}px)) rotate(${rnd(-180,180)}deg) scale(1)`,opacity:0}],{duration:rnd(800,1500),easing:'cubic-bezier(.2,.8,.3,1)'}).onfinish=()=>e.remove()}}
+function burstEl(el,n){const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,n)}
+function rain(n=30,ms=3000){if(reduce)return;n=Math.min(n,small?24:40);
+ for(let i=0;i<n;i++){const e=document.createElement('span');e.className='p';e.textContent=pick(SET);
+  e.style.cssText=`left:${rnd(0,100)}vw;top:-50px;font-size:${rnd(24,48)}px`;document.body.appendChild(e);
+  e.animate([{transform:'translateY(0) rotate(0)'},{transform:`translateY(${innerHeight+100}px) rotate(${rnd(-360,360)}deg)`}],{duration:rnd(1400,ms),delay:rnd(0,ms/2),easing:'ease-in',fill:'backwards'}).onfinish=()=>e.remove()}}
+function shake(el){el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake')}
+
+/* hero */
+const bubbles=["Hi! I'm the Department's Chief Teddy.","Ow. That was my nose.","You tapped a teddy. It felt that.","Fun fact: you are smiling right now.","I have been instructed to say 'hug' a lot.","Please do not tell Saugat I'm enjoying this.","Tap me again. I dare you."];
+$('mascot').onclick=e=>{$('bubble').textContent=pick(bubbles);burstEl($('mascot'),8);shake($('mascot'));bump();buzz()};
+const replies=["Complaint successfully received. Your complaint has been converted into 500 additional hugs. 🤗",
+"Your annoyance has been noted, laminated and framed. 🖼️","Interesting. We'll add it to the teddy pile. 🧸","Complaint #4,812 received. Estimated resolution: never.",
+"We showed your complaint to a cat. The cat did not care either. 🐱","Your frustration has been converted into 3 strawberries. 🍓","Management says: aww.",
+"A committee of 12 teddies reviewed this and giggled.","Fun fact: angry people hold the button longer. You are doing great.","Your complaint is very important to us. It is now confetti. 🎉"];
+$('annoy').onclick=()=>{const b=$('annoy');shake(b);$('heroMsg').textContent=replies[clicks++%replies.length];
+ conv++;$('conv').textContent=conv;burstEl(b,26);bump(2);addMeter(Math.round(rnd(5,9)));buzz()};
+
+/* meter */
+const moods=['😌','🙂','😏','😳','🥹','🤯'];
+function msg(p){return p<=20?"You're doing great. Stay strong.":p<=40?"A suspicious number of hugs detected.":p<=60?"Resistance is becoming difficult.":p<=80?"The teddy committee is getting excited.":p<100?"EMERGENCY. CUTENESS LEVELS CRITICAL.":"CONGRATULATIONS! YOU HAVE ACHIEVED MAXIMUM CUTENESS."}
+function drawMeter(){$('pct').textContent=pct+'%';$('fill').style.width=pct+'%';$('bar').setAttribute('aria-valuenow',pct);
+ $('mmsg').textContent=msg(pct);$('mood').textContent=moods[Math.min(5,Math.floor(pct/20))];
+ $('mcard').classList.toggle('crit',pct>80&&pct<100)}
+function addMeter(n){const was=pct;pct=Math.min(100,pct+n);drawMeter();
+ if(pct===100&&was<100){$('cert').classList.add('on');rain(30);toast('Certificate unlocked! 🏅')}}
+$('addM').onclick=e=>{addMeter(Math.round(rnd(4,12)));bump();burstEl(e.currentTarget,10);buzz()};
+$('resM').onclick=()=>{pct=0;$('cert').classList.remove('on');drawMeter();toast('Meter reset. Fresh start. 🌱')};
+
+/* forbidden */
+const caps=["💀 no seriously","😬 last warning","🙈 we are not responsible","🫣 your finger is hovering. we see it","🚨 the teddies are watching","😇 you could simply walk away"];
+let ci=0;const forb=$('forb');
+forb.addEventListener('pointerenter',()=>$('cap').textContent=caps[++ci%caps.length]);
+let lastFocus;
+function openOv(){lastFocus=document.activeElement;$('ov').classList.add('on');rain(30,3200);bump(5);addMeter(15);buzz();$('close').focus()}
+function closeOv(){$('ov').classList.remove('on');lastFocus&&lastFocus.focus()}
+forb.onclick=()=>{$('cap').textContent=caps[++ci%caps.length];openOv()};
+$('close').onclick=closeOv;
+$('ov').addEventListener('click',e=>{if(e.target===$('ov'))closeOv()});
+addEventListener('keydown',e=>{if(e.key==='Escape')closeOv();
+ if(e.key==='Tab'&&$('ov').classList.contains('on')){e.preventDefault();$('close').focus()}});
+
+/* stats */
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(!en.isIntersecting)return;io.unobserve(en.target);
+ const el=en.target,to=+el.dataset.to,suf=el.dataset.suf||'';if(reduce||!to){el.textContent=to.toLocaleString()+suf;return}
+ const t0=performance.now();(function f(t){const k=Math.min(1,(t-t0)/1400);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString()+(k<1?'':suf);k<1&&requestAnimationFrame(f)})(t0)}),{threshold:.6});
+document.querySelectorAll('[data-to]').forEach(e=>io.observe(e));
+
+/* complaint */
+$('tx').oninput=e=>$('len').textContent=e.target.value.length+'/280';
+$('send').onclick=()=>{const v=$('tx').value.trim();$('err').textContent='';
+ if(!v){$('err').textContent="You can't complain about nothing. That's our job.";shake($('send'));return}
+ $('tno').textContent=Math.floor(rnd(10000,99999))+'-X';$('ticket').classList.add('on');
+ burstEl($('send'),14);bump(3);addMeter(8);$('tx').value='';$('len').textContent='0/280'};
+
+/* fortune */
+const forts=["A hug is in your near future. It cannot be avoided.","Someone is thinking of you and rolling their eyes fondly.","You will soon receive a message that says 'LOL'. You will smile.","Today's lucky number is 3 teddies.","A strawberry will make your day slightly better.","Beware: you are about to forward this site to a friend.","You will say 'ugh' today. Secretly you will mean 'aww'."];
+$('cookie').onclick=e=>{$('fort').textContent=pick(forts);shake(e.currentTarget);burstEl(e.currentTarget,10);bump()};
+
+/* final */
+$('lastBtn').onclick=e=>{$('last').classList.add('on');e.currentTarget.style.display='none';burstEl($('last'),30);bump(5)};
+
+/* nav bits + extras */
+$('reset').onclick=()=>{total=0;conv=0;clicks=0;pct=0;$('cnt').textContent='💗 × 0';$('conv').textContent=0;$('cert').classList.remove('on');$('ticket').classList.remove('on');
+ $('heroMsg').textContent='Press the button. File your complaint.';$('last').classList.remove('on');$('lastBtn').style.display='';drawMeter();toast('Everything reset. Ready for round two. 🔄')};
+const topBtn=$('top');addEventListener('scroll',()=>topBtn.classList.toggle('on',scrollY>600),{passive:true});
+topBtn.onclick=()=>scrollTo({top:0});
+let nt=0;$('cnt').addEventListener('click',()=>{if(++nt===10){toast("Okay, you're clearly enjoying this. 😏");nt=0}});
+let buf='';addEventListener('keydown',e=>{if(e.key.length!==1||e.target.tagName==='TEXTAREA')return;buf=(buf+e.key.toLowerCase()).slice(-5);
+ if(buf==='simmi'){rain(36,3500);toast('Secret code accepted. Teddy rain! 🧸');buf=''}});
+drawMeter();
+</script>
+</body>
+</html>
